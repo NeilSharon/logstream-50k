@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogStream 50K — Virtualized Terminal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header & Live Stats -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>LOGSTREAM_50K<span>.JS</span></h1>
+        <span class="badge">VIRTUALIZED</span>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat">Total: <strong id="stat-total">0</strong></div>
+        <div class="stat">Filtered: <strong id="stat-filtered">0</strong></div>
+        <div class="stat">DOM Nodes: <strong id="stat-dom">0</strong> / 60</div>
+        <button type="button" id="btn-stream" class="btn primary">Pause Stream</button>
+      </div>
+    </header>
+
+    <!-- Filter & Search Controls -->
+    <section class="controls" aria-label="Log Filters and Search">
+      <div class="level-filters" role="group" aria-label="Log Level Filter">
+        <button type="button" class="lvl-btn active" data-level="ALL">ALL</button>
+        <button type="button" class="lvl-btn info" data-level="INFO">INFO</button>
+        <button type="button" class="lvl-btn warn" data-level="WARN">WARN</button>
+        <button type="button" class="lvl-btn error" data-level="ERROR">ERROR</button>
+        <button type="button" class="lvl-btn debug" data-level="DEBUG">DEBUG</button>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search logs (keyword or regex)..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <label class="regex-toggle" title="Toggle Regular Expression Search">
+          <input type="checkbox" id="regex-toggle" />
+          <span>Regex</span>
+        </label>
+        <span id="match-count" class="match-count">0 matches</span>
+        <button type="button" id="btn-prev" class="btn" title="Previous Match">↑ Prev</button>
+        <button type="button" id="btn-next" class="btn" title="Next Match">↓ Next</button>
+      </div>
+    </section>
+
+    <div id="regex-error" class="regex-error hidden" role="alert"></div>
+
+    <!-- Virtualized Log Viewport -->
+    <main class="viewport-wrapper">
+      <div id="viewport" class="viewport" tabindex="0" aria-label="Virtualized Log Stream">
+        <div id="spacer" class="spacer">
+          <div id="pool" class="pool"></div>
+        </div>
+      </div>
+
+      <button type="button" id="btn-latest" class="jump-latest hidden">
+        ↓ Jump to Latest
+      </button>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
